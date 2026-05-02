@@ -1,0 +1,456 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);background:transparent;font-size:13px}
+.wrap{max-width:680px;margin:0 auto;padding:10px}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.nb{padding:5px 11px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:500;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .18s}
+.nb.on{background:#0F6E56;color:#E1F5EE;border-color:#0F6E56}
+.card{border-radius:12px;border:1px solid var(--color-border-tertiary);overflow:hidden;background:var(--color-background-secondary)}
+.hdr{padding:11px 15px;border-bottom:1px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px;background:var(--color-background-primary)}
+.hico{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary)}
+.htxt{flex:1}
+.hname{font-size:14px;font-weight:500}
+.hsub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.dbadge{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.d1{background:#EAF3DE;color:#27500A}.d2{background:#FAEEDA;color:#633806}.d3{background:#FCEBEB;color:#791F1F}
+.body{padding:11px 14px;display:flex;flex-direction:column;gap:11px}
+.stabs{display:flex;gap:4px;flex-wrap:wrap}
+.stab{padding:3px 9px;border-radius:14px;cursor:pointer;font-size:11px;border:1px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);transition:all .15s}
+.stab.on{background:#534AB7;color:#EEEDFE;border-color:#534AB7}
+.slabel{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-tertiary);margin-bottom:5px}
+.mlist{display:flex;flex-direction:column;gap:4px}
+.mitem{display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border-radius:7px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);font-size:11px;line-height:1.5}
+.mdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.dr{background:#E24B4A}.dam{background:#EF9F27}.dg{background:#639922}.db{background:#378ADD}.dp{background:#7F77DD}.dt{background:#1D9E75}
+.tip{padding:8px 10px;border-radius:7px;background:#E1F5EE55;border:1px solid #1D9E7544;font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.warn{padding:7px 9px;border-radius:7px;background:#FAEEDA55;border:1px solid #EF9F2744;font-size:11px;color:var(--color-text-secondary);line-height:1.5;margin-top:3px}
+.danger{padding:7px 9px;border-radius:7px;background:#FCEBEB55;border:1px solid #E24B4A44;font-size:11px;color:var(--color-text-secondary);line-height:1.5;margin-top:3px}
+.statrow{display:flex;gap:7px;flex-wrap:wrap}
+.stat{flex:1;min-width:70px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:7px;padding:7px 8px;text-align:center}
+.sval{font-size:14px;font-weight:500}
+.slbl2{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.rolebadges{display:flex;gap:4px;flex-wrap:wrap}
+.rbadge{padding:2px 7px;border-radius:7px;font-size:10px;font-weight:500}
+.rtank{background:#E6F1FB;color:#0C447C}.rheal{background:#EAF3DE;color:#27500A}.rdps{background:#FCEBEB;color:#791F1F}.rlock{background:#EEEDFE;color:#3C3489}.rhunt{background:#FAEEDA;color:#633806}
+.mapbox{width:100%;border-radius:8px;border:1px solid var(--color-border-tertiary);overflow:hidden;background:var(--color-background-primary)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--color-border-tertiary);font-size:10px}
+.li{display:flex;align-items:center;gap:4px}
+.lc{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Guide SSC TBC avec cartes de positionnement</h2>
+<div class="nav">
+  <button class="nb on" onclick="show(0)">1. Hydross</button>
+  <button class="nb" onclick="show(1)">2. Lurker</button>
+  <button class="nb" onclick="show(2)">3. Leotheras</button>
+  <button class="nb" onclick="show(3)">4. Karathress</button>
+  <button class="nb" onclick="show(4)">5. Morogrim</button>
+  <button class="nb" onclick="show(5)">6. Lady Vashj</button>
+</div>
+<div id="content"></div>
+</div>
+
+<script>
+const MAPS = {
+0: `<svg viewBox="0 0 460 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="320" fill="#0a1628"/>
+  <ellipse cx="230" cy="160" rx="130" ry="110" fill="#0d2244" stroke="#1a3a6e" stroke-width="1.5"/>
+  <ellipse cx="230" cy="160" rx="95" ry="78" fill="#0f2d55" stroke="#1e4a8a" stroke-width="1"/>
+  <line x1="230" y1="82" x2="230" y2="238" stroke="#2a5a9a" stroke-width="0.5" stroke-dasharray="4 3"/>
+  <text x="230" y="14" text-anchor="middle" fill="#9fc5e8" font-size="10" font-weight="500">NORD — Tank Nature (Frost Resist)</text>
+  <text x="230" y="310" text-anchor="middle" fill="#9fc5e8" font-size="10" font-weight="500">SUD — Tank Givre (Nature Resist)</text>
+  <circle cx="230" cy="160" r="22" fill="#1a4a7a" stroke="#3a8ad4" stroke-width="2"/>
+  <text x="230" y="157" text-anchor="middle" fill="#7ec8f0" font-size="9" font-weight="500">HYDROSS</text>
+  <text x="230" y="168" text-anchor="middle" fill="#5aabde" font-size="8">immune boss</text>
+  <rect x="196" y="20" width="68" height="26" rx="5" fill="#1a3a6e" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="31" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Tank Nature</text>
+  <text x="230" y="41" text-anchor="middle" fill="#E24B4A" font-size="8">365 Frost Resist</text>
+  <rect x="196" y="272" width="68" height="26" rx="5" fill="#1a3a6e" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="283" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Tank Givre</text>
+  <text x="230" y="293" text-anchor="middle" fill="#E24B4A" font-size="8">365 Nature Resist</text>
+  <rect x="20" y="120" width="72" height="44" rx="5" fill="#0e2d1a" stroke="#639922" stroke-width="1.2"/>
+  <text x="56" y="134" text-anchor="middle" fill="#a4d46a" font-size="9" font-weight="500">Groupe A</text>
+  <text x="56" y="146" text-anchor="middle" fill="#7ab842" font-size="8">DPS+Healers</text>
+  <text x="56" y="157" text-anchor="middle" fill="#5a9428" font-size="8">côté givre</text>
+  <rect x="368" y="120" width="72" height="44" rx="5" fill="#0e2d1a" stroke="#639922" stroke-width="1.2"/>
+  <text x="404" y="134" text-anchor="middle" fill="#a4d46a" font-size="9" font-weight="500">Groupe B</text>
+  <text x="404" y="146" text-anchor="middle" fill="#7ab842" font-size="8">DPS+Healers</text>
+  <text x="404" y="157" text-anchor="middle" fill="#5a9428" font-size="8">côté nature</text>
+  <path d="M230 82 L230 52" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="none" marker-end="url(#ra)"/>
+  <path d="M230 238 L230 268" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#ra)"/>
+  <path d="M135 160 L96 160" stroke="#639922" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ga)"/>
+  <path d="M325 160 L364 160" stroke="#639922" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ga)"/>
+  <circle cx="185" cy="115" r="6" fill="#2255aa" stroke="#4488ff" stroke-width="1"/>
+  <circle cx="275" cy="115" r="6" fill="#2255aa" stroke="#4488ff" stroke-width="1"/>
+  <circle cx="185" cy="205" r="6" fill="#2255aa" stroke="#4488ff" stroke-width="1"/>
+  <circle cx="275" cy="205" r="6" fill="#2255aa" stroke="#4488ff" stroke-width="1"/>
+  <text x="185" y="108" text-anchor="middle" fill="#6699ee" font-size="8">Add zone</text>
+  <text x="275" y="108" text-anchor="middle" fill="#6699ee" font-size="8">Add zone</text>
+  <text x="185" y="220" text-anchor="middle" fill="#6699ee" font-size="8">Add zone</text>
+  <text x="275" y="220" text-anchor="middle" fill="#6699ee" font-size="8">Add zone</text>
+  <text x="230" y="158" text-anchor="middle" fill="#7ec8f0" font-size="0">x</text>
+  <path d="M170 140 Q230 120 290 140" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#aa)"/>
+  <text x="230" y="132" text-anchor="middle" fill="#EF9F27" font-size="8">switch 25 stacks</text>
+  <defs>
+    <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5"/></marker>
+    <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#639922" stroke-width="1.5"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#EF9F27" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`,
+
+1: `<svg viewBox="0 0 460 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="340" fill="#061220"/>
+  <ellipse cx="230" cy="170" rx="120" ry="115" fill="#07243d" stroke="#0e4a7a" stroke-width="1.5"/>
+  <ellipse cx="230" cy="170" rx="80" ry="76" fill="#0a3050" stroke="#155a9a" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="230" y="10" text-anchor="middle" fill="#7ec8f0" font-size="9">Lac — Combat depuis les plateformes</text>
+  <rect x="190" y="155" width="80" height="30" rx="6" fill="#0a3a5a" stroke="#2a8ad4" stroke-width="1.5"/>
+  <text x="230" y="168" text-anchor="middle" fill="#7ec8f0" font-size="9" font-weight="500">Lurker Below</text>
+  <text x="230" y="178" text-anchor="middle" fill="#5aabde" font-size="8">position fixe</text>
+  <ellipse cx="230" cy="38" rx="42" ry="20" fill="#0d2a40" stroke="#1e5a7a" stroke-width="1.5"/>
+  <text x="230" y="35" text-anchor="middle" fill="#9fc5e8" font-size="9" font-weight="500">Plateforme NORD</text>
+  <text x="230" y="46" text-anchor="middle" fill="#5a9abd" font-size="8">2 DPS ranged + 1 healer</text>
+  <ellipse cx="60" cy="220" rx="38" ry="19" fill="#0d2a40" stroke="#1e5a7a" stroke-width="1.5"/>
+  <text x="60" y="217" text-anchor="middle" fill="#9fc5e8" font-size="9" font-weight="500">Plat. OUEST</text>
+  <text x="60" y="228" text-anchor="middle" fill="#5a9abd" font-size="8">2 DPS + 1 heal</text>
+  <ellipse cx="400" cy="220" rx="38" ry="19" fill="#0d2a40" stroke="#1e5a7a" stroke-width="1.5"/>
+  <text x="400" y="217" text-anchor="middle" fill="#9fc5e8" font-size="9" font-weight="500">Plat. EST</text>
+  <text x="400" y="228" text-anchor="middle" fill="#5a9abd" font-size="8">2 DPS + 1 heal</text>
+  <ellipse cx="230" cy="300" rx="48" ry="22" fill="#1a2d1a" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="230" y="297" text-anchor="middle" fill="#a4d46a" font-size="9" font-weight="500">Plateforme CENTRALE</text>
+  <text x="230" y="307" text-anchor="middle" fill="#7ab842" font-size="8">MT + healers + casters</text>
+  <line x1="230" y1="58" x2="230" y2="152" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="94" y1="224" x2="152" y2="200" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="366" y1="224" x2="308" y2="200" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="230" y1="248" x2="230" y2="278" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M180 120 Q150 130 120 145" stroke="#E24B4A" stroke-width="2" stroke-dasharray="none" fill="none"/>
+  <path d="M280 120 Q310 130 340 145" stroke="#E24B4A" stroke-width="2" fill="none"/>
+  <text x="100" y="140" text-anchor="middle" fill="#E24B4A" font-size="9" font-weight="500">SPOUT</text>
+  <path d="M175 135 Q230 100 285 135" stroke="#E24B4A" stroke-width="2.5" stroke-dasharray="none" fill="none" opacity="0.7"/>
+  <circle cx="135" cy="167" r="55" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="6 4" opacity="0.4"/>
+  <text x="230" y="78" text-anchor="middle" fill="#E24B4A" font-size="8">rotation 360° — PLONGER</text>
+  <circle cx="230" cy="300" r="4" fill="#E24B4A"/>
+  <circle cx="210" cy="300" r="3" fill="#E24B4A" opacity="0.7"/>
+  <circle cx="250" cy="300" r="3" fill="#E24B4A" opacity="0.7"/>
+  <text x="340" y="295" fill="#E24B4A" font-size="8">Murloc adds</text>
+  <circle cx="330" cy="291" r="5" fill="#552200" stroke="#E24B4A" stroke-width="1"/>
+  <circle cx="345" cy="291" r="5" fill="#552200" stroke="#E24B4A" stroke-width="1"/>
+</svg>`,
+
+2: `<svg viewBox="0 0 460 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="340" fill="#1a0808"/>
+  <ellipse cx="230" cy="170" rx="135" ry="125" fill="#2a0d0d" stroke="#5a1a1a" stroke-width="1.5"/>
+  <circle cx="230" cy="170" r="30" fill="#3a1010" stroke="#cc3333" stroke-width="2"/>
+  <text x="230" y="167" text-anchor="middle" fill="#ff9999" font-size="9" font-weight="500">LEOTHERAS</text>
+  <text x="230" y="178" text-anchor="middle" fill="#cc5555" font-size="8">forme alternante</text>
+  <rect x="192" y="22" width="76" height="28" rx="5" fill="#2a0a0a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="34" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">MT Humain</text>
+  <text x="230" y="44" text-anchor="middle" fill="#E24B4A" font-size="8">Phase Elfique uniquement</text>
+  <rect x="174" y="290" width="112" height="28" rx="5" fill="#1a0d2a" stroke="#7F77DD" stroke-width="1.5"/>
+  <text x="230" y="302" text-anchor="middle" fill="#c8c0ff" font-size="9" font-weight="500">Warlock Tank</text>
+  <text x="230" y="312" text-anchor="middle" fill="#7F77DD" font-size="8">Phase Démoniaque uniquement</text>
+  <rect x="20" y="138" width="80" height="44" rx="5" fill="#0a1a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="60" y="153" text-anchor="middle" fill="#a4d46a" font-size="9" font-weight="500">Healers</text>
+  <text x="60" y="165" text-anchor="middle" fill="#7ab842" font-size="8">côté gauche</text>
+  <text x="60" y="175" text-anchor="middle" fill="#5a9428" font-size="8">max portée</text>
+  <rect x="360" y="138" width="80" height="44" rx="5" fill="#1a0a0a" stroke="#E24B4A" stroke-width="1.2"/>
+  <text x="400" y="153" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">DPS Ranged</text>
+  <text x="400" y="165" text-anchor="middle" fill="#E24B4A" font-size="8">côté droit</text>
+  <text x="400" y="175" text-anchor="middle" fill="#cc5555" font-size="8">spread obligatoire</text>
+  <path d="M230 50 L230 138" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="none" marker-end="url(#ra2)"/>
+  <path d="M230 202 L230 288" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#pa)"/>
+  <ellipse cx="230" cy="170" rx="70" ry="65" fill="none" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+  <text x="310" y="120" fill="#EF9F27" font-size="8">zone Whirlwind</text>
+  <text x="310" y="130" fill="#EF9F27" font-size="8">melee RECULER</text>
+  <circle cx="175" cy="230" r="12" fill="#220033" stroke="#7F77DD" stroke-width="1.5"/>
+  <text x="175" y="227" text-anchor="middle" fill="#c8c0ff" font-size="7">Inner</text>
+  <text x="175" y="236" text-anchor="middle" fill="#c8c0ff" font-size="7">Demon</text>
+  <circle cx="285" cy="230" r="12" fill="#220033" stroke="#7F77DD" stroke-width="1.5"/>
+  <text x="285" y="227" text-anchor="middle" fill="#c8c0ff" font-size="7">Inner</text>
+  <text x="285" y="236" text-anchor="middle" fill="#c8c0ff" font-size="7">Demon</text>
+  <text x="140" y="245" fill="#E24B4A" font-size="8">DPS backup</text>
+  <path d="M155 238 L162 230" stroke="#E24B4A" stroke-width="0.8" marker-end="url(#ra2)"/>
+  <defs>
+    <marker id="ra2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5"/></marker>
+    <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`,
+
+3: `<svg viewBox="0 0 460 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="340" fill="#0d0d1e"/>
+  <rect x="50" y="30" width="360" height="280" rx="12" fill="#131328" stroke="#2a2a5a" stroke-width="1.5"/>
+  <text x="230" y="14" text-anchor="middle" fill="#9090cc" font-size="9" font-weight="500">Salle des Seigneurs des Abysses</text>
+  <circle cx="230" cy="160" r="20" fill="#1e1e40" stroke="#534AB7" stroke-width="2"/>
+  <text x="230" y="157" text-anchor="middle" fill="#c8c0ff" font-size="8" font-weight="500">KARA</text>
+  <text x="230" y="167" text-anchor="middle" fill="#7F77DD" font-size="7">tuer en dernier</text>
+  <rect x="85" y="44" width="90" height="38" rx="6" fill="#0e2a1a" stroke="#1D9E75" stroke-width="1.5"/>
+  <text x="130" y="59" text-anchor="middle" fill="#5DCAA5" font-size="9" font-weight="500">TIDALVESS</text>
+  <text x="130" y="70" text-anchor="middle" fill="#1D9E75" font-size="8">① tuer en 1er</text>
+  <circle cx="130" cy="44" r="8" fill="#EF9F27" stroke="#BA7517" stroke-width="1"/>
+  <text x="130" y="47" text-anchor="middle" fill="#2a1500" font-size="8" font-weight="700">1</text>
+  <rect x="285" y="44" width="90" height="38" rx="6" fill="#2a0a0a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="330" y="59" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">SHARKKIS</text>
+  <text x="330" y="70" text-anchor="middle" fill="#E24B4A" font-size="8">③ tuer en 3e</text>
+  <circle cx="330" cy="44" r="8" fill="#E24B4A" stroke="#A32D2D" stroke-width="1"/>
+  <text x="330" y="47" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">3</text>
+  <rect x="85" y="258" width="90" height="38" rx="6" fill="#0a1a2a" stroke="#378ADD" stroke-width="1.5"/>
+  <text x="130" y="273" text-anchor="middle" fill="#85B7EB" font-size="9" font-weight="500">CARIDBIS</text>
+  <text x="130" y="284" text-anchor="middle" fill="#378ADD" font-size="8">② tuer en 2e</text>
+  <circle cx="130" cy="258" r="8" fill="#378ADD" stroke="#185FA5" stroke-width="1"/>
+  <text x="130" y="261" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">2</text>
+  <rect x="180" y="258" width="100" height="30" rx="5" fill="#1e1e40" stroke="#534AB7" stroke-width="1"/>
+  <text x="230" y="271" text-anchor="middle" fill="#c8c0ff" font-size="8" font-weight="500">DPS Ranged</text>
+  <text x="230" y="281" text-anchor="middle" fill="#7F77DD" font-size="7">au centre, rotate</text>
+  <rect x="185" y="110" width="90" height="24" rx="5" fill="#1a1a10" stroke="#EF9F27" stroke-width="1"/>
+  <text x="230" y="125" text-anchor="middle" fill="#EF9F27" font-size="8" font-weight="500">Spitfire Totem — PRIORITE</text>
+  <path d="M130 82 L175 150" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ta)"/>
+  <path d="M330 82 L285 150" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ra3)"/>
+  <path d="M155 262 L210 175" stroke="#378ADD" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ba)"/>
+  <text x="340" y="160" fill="#639922" font-size="8">Hunter</text>
+  <text x="340" y="170" fill="#639922" font-size="8">steal pet</text>
+  <circle cx="385" cy="160" r="8" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="385" y="163" text-anchor="middle" fill="#a4d46a" font-size="7">Pet</text>
+  <path d="M375 160 L293 160" stroke="#639922" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ga2)"/>
+  <defs>
+    <marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5"/></marker>
+    <marker id="ra3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5"/></marker>
+    <marker id="ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5"/></marker>
+    <marker id="ga2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#639922" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`,
+
+4: `<svg viewBox="0 0 460 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="340" fill="#051220"/>
+  <rect x="40" y="20" width="380" height="300" rx="14" fill="#071a2e" stroke="#0e3a5a" stroke-width="1.5"/>
+  <text x="230" y="12" text-anchor="middle" fill="#7ec8f0" font-size="9">Chambre de Morogrim Tidewalker</text>
+  <circle cx="230" cy="155" r="26" fill="#0a2040" stroke="#2a6aaa" stroke-width="2"/>
+  <text x="230" y="152" text-anchor="middle" fill="#7ec8f0" font-size="9" font-weight="500">MOROGRIM</text>
+  <text x="230" y="163" text-anchor="middle" fill="#5aabde" font-size="8">tanké contre mur N</text>
+  <rect x="185" y="25" width="90" height="24" rx="5" fill="#0a2040" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="35" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Main Tank</text>
+  <text x="230" y="44" text-anchor="middle" fill="#E24B4A" font-size="8">dos au mur nord</text>
+  <rect x="185" y="120" width="90" height="24" rx="5" fill="#0a2040" stroke="#639922" stroke-width="1.2"/>
+  <text x="230" y="130" text-anchor="middle" fill="#a4d46a" font-size="8" font-weight="500">Healers + Casters</text>
+  <text x="230" y="140" text-anchor="middle" fill="#7ab842" font-size="7">zone centrale</text>
+  <rect x="50" y="230" width="100" height="44" rx="6" fill="#1a0a0a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="100" y="246" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Groupe AoE</text>
+  <text x="100" y="257" text-anchor="middle" fill="#E24B4A" font-size="8">GAUCHE</text>
+  <text x="100" y="267" text-anchor="middle" fill="#cc5555" font-size="7">Mage + 2 AoE DPS</text>
+  <rect x="310" y="230" width="100" height="44" rx="6" fill="#1a0a0a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="360" y="246" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Groupe AoE</text>
+  <text x="360" y="257" text-anchor="middle" fill="#E24B4A" font-size="8">DROITE</text>
+  <text x="360" y="267" text-anchor="middle" fill="#cc5555" font-size="7">Mage + 2 AoE DPS</text>
+  <circle cx="60" cy="70" r="12" fill="#331500" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="60" y="67" text-anchor="middle" fill="#EF9F27" font-size="7">Watery</text>
+  <text x="60" y="76" text-anchor="middle" fill="#EF9F27" font-size="7">Grave</text>
+  <circle cx="400" cy="70" r="12" fill="#331500" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="400" y="67" text-anchor="middle" fill="#EF9F27" font-size="7">Watery</text>
+  <text x="400" y="76" text-anchor="middle" fill="#EF9F27" font-size="7">Grave</text>
+  <path d="M100 230 L80 210 L60 82" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ra4)"/>
+  <path d="M360 230 L380 210 L400 82" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ra4)"/>
+  <rect x="140" y="225" width="140" height="44" rx="6" fill="#0a2040" stroke="#378ADD" stroke-width="1.2"/>
+  <text x="210" y="241" text-anchor="middle" fill="#85B7EB" font-size="9" font-weight="500">DPS Melee</text>
+  <text x="210" y="252" text-anchor="middle" fill="#378ADD" font-size="8">derrière Morogrim</text>
+  <text x="210" y="262" text-anchor="middle" fill="#185FA5" font-size="7">reculer si Earthquake</text>
+  <path d="M100 230 L155 180" stroke="#E24B4A" stroke-width="1.2" marker-end="url(#ra4)"/>
+  <path d="M360 230 L305 180" stroke="#E24B4A" stroke-width="1.2" marker-end="url(#ra4)"/>
+  <text x="230" y="200" fill="#EF9F27" font-size="8" text-anchor="middle">Murlocs spawn coins</text>
+  <circle cx="60" cy="220" r="6" fill="#331500" stroke="#EF9F27" stroke-width="1"/>
+  <circle cx="400" cy="220" r="6" fill="#331500" stroke="#EF9F27" stroke-width="1"/>
+  <text x="60" y="218" text-anchor="middle" fill="#EF9F27" font-size="7">M</text>
+  <text x="400" y="218" text-anchor="middle" fill="#EF9F27" font-size="7">M</text>
+  <path d="M230 49 L230 128" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#ra4)"/>
+  <defs>
+    <marker id="ra4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`,
+
+5: `<svg viewBox="0 0 460 360" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="360" fill="#030d08"/>
+  <ellipse cx="230" cy="180" rx="150" ry="145" fill="#051a0e" stroke="#0a4020" stroke-width="1.5"/>
+  <text x="230" y="12" text-anchor="middle" fill="#5DCAA5" font-size="9">Réservoir de l'Âme — Lady Vashj</text>
+  <circle cx="230" cy="180" r="24" fill="#0a2a18" stroke="#1D9E75" stroke-width="2"/>
+  <text x="230" y="177" text-anchor="middle" fill="#5DCAA5" font-size="9" font-weight="500">VASHJ</text>
+  <text x="230" y="188" text-anchor="middle" fill="#1D9E75" font-size="7">immune en P2</text>
+  <rect x="196" y="26" width="68" height="30" rx="5" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.8"/>
+  <text x="230" y="38" text-anchor="middle" fill="#c8c0ff" font-size="9" font-weight="500">Pylône N</text>
+  <text x="230" y="49" text-anchor="middle" fill="#7F77DD" font-size="8">bouclier 1</text>
+  <rect x="196" y="304" width="68" height="30" rx="5" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.8"/>
+  <text x="230" y="316" text-anchor="middle" fill="#c8c0ff" font-size="9" font-weight="500">Pylône S</text>
+  <text x="230" y="327" text-anchor="middle" fill="#7F77DD" font-size="8">bouclier 3</text>
+  <rect x="22" y="165" width="68" height="30" rx="5" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.8"/>
+  <text x="56" y="177" text-anchor="middle" fill="#c8c0ff" font-size="9" font-weight="500">Pylône O</text>
+  <text x="56" y="188" text-anchor="middle" fill="#7F77DD" font-size="8">bouclier 2</text>
+  <rect x="370" y="165" width="68" height="30" rx="5" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.8"/>
+  <text x="404" y="177" text-anchor="middle" fill="#c8c0ff" font-size="9" font-weight="500">Pylône E</text>
+  <text x="404" y="188" text-anchor="middle" fill="#7F77DD" font-size="8">bouclier 4</text>
+  <path d="M230 56 L230 155" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ya)"/>
+  <path d="M230 206 L230 302" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ya)"/>
+  <path d="M90 180 L205 180" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ya)"/>
+  <path d="M370 180 L255 180" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ya)"/>
+  <text x="230" y="132" text-anchor="middle" fill="#EF9F27" font-size="8">Tainted Core</text>
+  <circle cx="155" cy="108" r="10" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="155" y="105" text-anchor="middle" fill="#a4d46a" font-size="7">Coll.</text>
+  <text x="155" y="114" text-anchor="middle" fill="#a4d46a" font-size="7">N</text>
+  <circle cx="305" cy="108" r="10" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="305" y="105" text-anchor="middle" fill="#a4d46a" font-size="7">Coll.</text>
+  <text x="305" y="114" text-anchor="middle" fill="#a4d46a" font-size="7">E</text>
+  <circle cx="155" cy="252" r="10" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="155" y="249" text-anchor="middle" fill="#a4d46a" font-size="7">Coll.</text>
+  <text x="155" y="258" text-anchor="middle" fill="#a4d46a" font-size="7">O</text>
+  <circle cx="305" cy="252" r="10" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="305" y="249" text-anchor="middle" fill="#a4d46a" font-size="7">Coll.</text>
+  <text x="305" y="258" text-anchor="middle" fill="#a4d46a" font-size="7">S</text>
+  <circle cx="120" cy="260" r="7" fill="#330000" stroke="#E24B4A" stroke-width="1"/>
+  <text x="120" y="263" text-anchor="middle" fill="#E24B4A" font-size="7">Elt</text>
+  <circle cx="340" cy="260" r="7" fill="#330000" stroke="#E24B4A" stroke-width="1"/>
+  <text x="340" y="263" text-anchor="middle" fill="#E24B4A" font-size="7">Elt</text>
+  <text x="80" y="255" fill="#E24B4A" font-size="7">Elemental</text>
+  <text x="80" y="264" fill="#E24B4A" font-size="7">MC danger</text>
+  <rect x="160" y="138" width="140" height="22" rx="4" fill="#0a2a18" stroke="#1D9E75" stroke-width="1"/>
+  <text x="230" y="152" text-anchor="middle" fill="#5DCAA5" font-size="8">MT + healers au centre P1/P3</text>
+  <circle cx="180" cy="220" r="14" fill="#051a0e" stroke="#0a4020" stroke-width="1" opacity="0.7"/>
+  <circle cx="280" cy="220" r="14" fill="#051a0e" stroke="#0a4020" stroke-width="1" opacity="0.7"/>
+  <text x="180" y="217" text-anchor="middle" fill="#5DCAA5" font-size="7">Naga</text>
+  <text x="180" y="226" text-anchor="middle" fill="#5DCAA5" font-size="7">OT</text>
+  <text x="280" y="217" text-anchor="middle" fill="#5DCAA5" font-size="7">Naga</text>
+  <text x="280" y="226" text-anchor="middle" fill="#5DCAA5" font-size="7">OT</text>
+  <defs>
+    <marker id="ya" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#EF9F27" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`
+};
+
+const LEGENDS = [
+  [{c:"#E24B4A",l:"Tanks"},{c:"#639922",l:"Groupes DPS/Heal"},{c:"#378ADD",l:"Adds / zones"},{c:"#EF9F27",l:"Transitions / switch"}],
+  [{c:"#9fc5e8",l:"Plateformes"},{c:"#E24B4A",l:"Zone Spout (rotation)"},{c:"#EF9F27",l:"Connexions plongeon"},{c:"#639922",l:"Plateforme centrale"}],
+  [{c:"#E24B4A",l:"MT Humain (Phase Elf)"},{c:"#7F77DD",l:"Warlock Tank (Phase Démon)"},{c:"#EF9F27",l:"Zone Whirlwind"},{c:"#639922",l:"Healers"}],
+  [{c:"#1D9E75",l:"Tidalvess (kill 1er)"},{c:"#378ADD",l:"Caridbis (kill 2e)"},{c:"#E24B4A",l:"Sharkkis (kill 3e)"},{c:"#534AB7",l:"Karathress (final)"}],
+  [{c:"#E24B4A",l:"Main Tank / AoE groups"},{c:"#EF9F27",l:"Watery Grave / Murlocs"},{c:"#378ADD",l:"Melee DPS zone"},{c:"#639922",l:"Healers centre"}],
+  [{c:"#534AB7",l:"4 Pylônes (boucliers)"},{c:"#EF9F27",l:"Circuit Tainted Core"},{c:"#639922",l:"Collecteurs Core"},{c:"#E24B4A",l:"Elementals (MC danger)"}]
+];
+
+const DATA = [
+  {name:"Hydross le Corrompu",sub:"Boss 1 · Pont de la Caverne",ico:"🌊",diff:1,dlabel:"Accessible",
+   stats:[{v:"365",l:"Frost Resist"},{v:"365",l:"Nature Resist"},{v:"2",l:"Tanks requis"},{v:"~6min",l:"Durée"}],
+   roles:[{c:"rtank",t:"2 Tanks résist."},{c:"rheal",t:"5-6 Healers"},{c:"rdps",t:"17+ DPS"}],
+   tabs:["Général","Phase Givre","Phase Nature","Adds","Resist farm"],
+   tc:[
+    {title:"Combat à phases alternées",items:[{c:"db",t:"Hydross alterne Givre / Nature selon les stacks de Corruption (switch à 25/50/75/100)."},{c:"dr",t:"Chaque switch spawn 4 adds — Water Elementals (Givre) ou Hydross Lurkers (Nature). Tuer avant le prochain switch."},{c:"dam",t:"Deux tanks avec résistances spécifiques : FR Tank au nord, NR Tank au sud."},{c:"dg",t:"Le raid se split symétriquement nord/sud pour éviter les AoE de phase."},{c:"dp",t:"Aucun mouvement au-delà de la ligne centrale — traverser déclenche un switch prématuré."}],tip:"Positionner les deux tanks exactement sur leurs marqueurs (bleu nord, vert sud) avant le pull. Un tank mal placé = combat raté."},
+    {title:"Phase Givre — début du combat",items:[{c:"db",t:"Frost Resist Tank positionné au nord, dos au raid. Nécessite 365 FR non buffs."},{c:"dr",t:"Veil of Shadow : réduit les soins de 75%. Healers utilisent HoT uniquement (Renew, Regrowth, Earth Shield)."},{c:"dam",t:"Water Tomb : suspend 3-5 joueurs dans l'air — soins burst immédiats sur les cibles tombantes."},{c:"dg",t:"Les adds de Givre (Water Elementals) sont résistants à la glace — DPS physique ou arcane seulement."},{c:"dp",t:"Le Nature Resist Tank attend en standby au sud, hors d'aggro, prêt à tanker les Lurkers."}],warn:"Le Veil of Shadow dure 8 secondes et ne peut pas être dispellé. Les healers DOIVENT anticiper avec des HoT pré-castés avant chaque phase."},
+    {title:"Phase Nature — à chaque switch",items:[{c:"dg",t:"Nature Resist Tank reprend immédiatement l'aggro au sud. Taunt dès l'animation de switch visible."},{c:"dr",t:"Poison AoE sur tout le raid : les Druides et Shamans décursent en priorité les joueurs les plus bas en PV."},{c:"dam",t:"Disease sur le tank : les Prêtres Ombre ou Sacré dispellent immédiatement le debuff."},{c:"db",t:"Les adds de Nature (Lurkers) résistants à la nature — même approche DPS physique/arcane."},{c:"dp",t:"Le Frost Resist Tank reste au nord en standby pendant toute la Phase Nature."}],warn:"Ne jamais croiser les tanks. FR Tank reste au nord, NR Tank au sud — même pendant leurs phases de standby."},
+    {title:"Gestion des adds aux transitions",items:[{c:"dr",t:"4 adds spawns à chaque switch. Ils ont ~25 stacks pour être tués avant le switch suivant."},{c:"dam",t:"Les adds ne sont pas en aggro du tank — ils attaquent aléatoirement. Tous doivent être à 100% PV."},{c:"dg",t:"2 DPS AoE dédiés (Mage + Warlock) restent en standby pour burst les adds dès le spawn."},{c:"db",t:"Priorité DPS : adds > boss. Ne pas ignorer les adds au profit du DPS boss."},{c:"dp",t:"Si les adds survivent au switch suivant, ils s'accumulent. 8 adds = wipe inévitable."}],danger:"Des adds non tués avant le prochain switch s'ajoutent aux 4 nouveaux. Cela devient incontrôlable rapidement."},
+    {title:"Résistances — prérequis obligatoires",items:[{c:"dr",t:"Tank Givre : 365 FR base. Sources : Frost Resist Gear Naxx, Craft Leatherworking (Arctic sets)."},{c:"dam",t:"Tank Nature : 365 NR base. Sources : Sets NR de ZA, Craft LW/Tailoring (Nature Resist sets)."},{c:"dg",t:"Avec l'aura FR du Paladin (+70), le minimum descend à ~295 FR base. Vérifier avec les buffs du raid."},{c:"db",t:"Enchants résistance sur le dos (+15 FR) et les bijoux (+5 chacun) sont indispensables."},{c:"dp",t:"Aucune résistance requise pour le reste du raid. Focus HP et armor standards."}],tip:"Farm simultané : pendant la progression des autres boss, les tanks font crafter leurs deux sets de resist."}
+   ]
+  },
+  {name:"Le Lurker Below",sub:"Boss 2 · Lac central",ico:"🐟",diff:1,dlabel:"Accessible",
+   stats:[{v:"3",l:"Plateformes ext."},{v:"1",l:"Centrale"},{v:"~30s",l:"Timer Spout"},{v:"~90s",l:"Timer Whirl"}],
+   roles:[{c:"rtank",t:"1 MT centrale"},{c:"rheal",t:"Healers répartis"},{c:"rdps",t:"Groupes par platef."}],
+   tabs:["Général","Spout","Whirl","Adds extérieurs","Positionnement"],
+   tc:[
+    {title:"Structure du combat",items:[{c:"db",t:"Lac central avec plateforme centrale + 3 extérieures. Le Lurker émerge au milieu du lac."},{c:"dr",t:"Deux mécaniques principales : Spout (jet 360°) et Whirl (AoE melee). Les deux exigent de plonger."},{c:"dam",t:"Adds spawns régulièrement sur les 3 plateformes extérieures — chaque groupe gère les siens."},{c:"dg",t:"Distribution : 3-4 joueurs par plateforme extérieure (DPS + 1 healer) + tank/healers centrale."},{c:"dp",t:"Désigner un caller par plateforme pour annoncer les plongeons — la coordination est la clé."}],tip:"Pull : nager jusqu'aux positions avant de commencer. Ne jamais aggro accidentellement depuis la berge."},
+    {title:"Spout — mécanique principale",items:[{c:"dr",t:"Spout : jet d'eau rotatif 360° pendant ~10 secondes. FATAL si touché debout. Un-shot garanti."},{c:"dam",t:"Dès l'annonce : TOUS plongent dans l'eau immédiatement. Zéro exception, même le tank."},{c:"dg",t:"Sous l'eau : dégâts progressifs (~1000/sec). Les healers soignent depuis l'eau aussi (sorts instantanés)."},{c:"db",t:"Remonter UNIQUEMENT quand le Spout est clairement terminé. Attendre l'animation de fin complète."},{c:"dp",t:"Les melee perdent du DPS à chaque Spout (~10 sec). Compensé par leur burst post-Spout."}],danger:"UN seul joueur debout pendant Spout = mort instantanée. Même un quart de seconde de retard peut être fatal."},
+    {title:"Whirl — AoE melee",items:[{c:"dr",t:"Whirl : spin melee AoE autour du boss (~15m de rayon). Frappe plusieurs fois par seconde."},{c:"dam",t:"Tous les melee reculent immédiatement dès l'animation de Whirl visible. 15m minimum."},{c:"dg",t:"Option sécurité : tout le monde plonge pendant Whirl. Moins de DPS mais 0 mort."},{c:"db",t:"Les ranged et casters continuent leur DPS normalement — Whirl ne les affecte pas."},{c:"dp",t:"DBM/BigWigs calle Whirl — configurer l'alerte sonore pour les joueurs melee."}],warn:"Certains Whirls peuvent être combinés avec un début de Spout. Prioriser toujours le plongeon Spout."},
+    {title:"Adds extérieurs — Coilfang",items:[{c:"dr",t:"Spawn toutes les ~2 minutes sur les 3 plateformes extérieures simultanément."},{c:"dam",t:"Coilfang Ambusher (melee) : intercepter immédiatement avant qu'il atteigne les healers."},{c:"dg",t:"Coilfang Defender (caster eau) : interrompre ses sorts de soin en priorité absolue."},{c:"db",t:"Chaque plateforme extérieure doit gérer ses adds de manière autonome — pas d'aide centrale."},{c:"dp",t:"1 joueur solide (warrior, paladin) par plateforme extérieure pour tanker les adds."}],tip:"Les adds ne font pas de lien entre plateformes. Focus complet sur vos propres adds sans regarder les autres."},
+    {title:"Positionnement détaillé",items:[{c:"db",t:"Centrale : MT + 2-3 healers + casters. Les casters utilisent leur portée max pour DPS à distance."},{c:"dr",t:"Plateformes Nord/Est/Ouest : 2-3 DPS ranged + 1 healer chacune. Leader de groupe = caller local."},{c:"dam",t:"Les healers de la centrale se positionnent en bord de plateforme pour avoir LoS dans l'eau."},{c:"dg",t:"Les ranged casters sur la centrale ont line-of-sight sur le boss quelle que soit sa rotation."},{c:"dp",t:"Ne jamais placer des joueurs entre les plateformes au niveau de l'eau — hors LoS de soin."}],tip:"Idéalement : Shamans et Prêtres en centrale (meilleure AoE heal). Druides répartis pour les HoT sur chaque plateforme."}
+   ]
+  },
+  {name:"Leotheras le Borgne",sub:"Boss 3 · Arène du démon",ico:"🔥",diff:2,dlabel:"Modéré",
+   stats:[{v:"70%",l:"Déclencheur P2"},{v:"15%",l:"Déclencheur P3"},{v:"5s",l:"Timer Inner Demon"},{v:"1+",l:"Warlocks requis"}],
+   roles:[{c:"rtank",t:"1 MT humain"},{c:"rlock",t:"Warlock tank"},{c:"rheal",t:"6+ Healers"},{c:"rdps",t:"DPS backup ID"}],
+   tabs:["Général","Phase Démon","Phase Elfe","Inner Demon","Phase finale"],
+   tc:[
+    {title:"Structure du combat",items:[{c:"db",t:"Alternance Forme Elfique (~60s) et Forme Démoniaque (~30s) pendant tout le combat."},{c:"dr",t:"Phase Elfe : MT humain tank. Phase Démon : Warlock tank OBLIGATOIRE. Le swap de tank doit être immédiat."},{c:"dam",t:"Inner Demon : invoque des copies démoniaques de joueurs. À tuer en moins de 5-6 secondes ou MC."},{c:"dg",t:"À 15% : fusion des deux formes. Toutes les mécaniques actives simultanément."},{c:"dp",t:"Organisation stricte : chaque warlock a 2 DPS backup dédiés pour ses Inner Demons."}],tip:"Briefing obligatoire : assigner les DPS backup aux warlocks AVANT le pull. Confusion = wipe."},
+    {title:"Phase Démoniaque",items:[{c:"dp",t:"Le Warlock tank prend l'aggro. Il doit être en spec Affliction ou Démonologie avec gear stamina max."},{c:"dr",t:"Chaos Blast : frappe la cible principale avec un cone de feu. Le Warlock encaisse — soins burst."},{c:"dam",t:"Whirlwind : AoE melee. Dès l'animation — TOUS les melee reculent à 10+ mètres immédiatement."},{c:"dg",t:"Les DPS ranged continuent leur DPS pendant le Whirlwind — leur meilleure fenêtre de DPS."},{c:"db",t:"Le MT humain reste en standby au nord, hors d'aggro — ne pas générer de menace."}],danger:"Warlock tank mort en Phase Démon = boss free-cast sur joueurs aléatoires. Quasi-wipe immédiat."},
+    {title:"Phase Elfique",items:[{c:"dr",t:"Switch visible : le MT humain taunt immédiatement. Le boss doit être face au mur nord à tout moment."},{c:"dam",t:"Chaos Blast continue + peut MC des joueurs adjacents. Tous les DPS restent DERRIÈRE le boss."},{c:"dg",t:"Burn : cible un joueur aléatoire, perte de PV rapide. Ce joueur se déplace pour ne pas brûler ses voisins."},{c:"db",t:"Fenêtre DPS maximale : utiliser les cooldowns offensifs pendant la Phase Elfique."},{c:"dp",t:"Le Warlock tank récupère mana et cooldowns pendant cette phase — préparer le prochain switch."}],warn:"Leotheras se retourne parfois. Les melee restent TOUJOURS derrière le boss, jamais sur les côtés."},
+    {title:"Inner Demon — mécanique critique",items:[{c:"dr",t:"Inner Demon : une copie à 100% PV du joueur ciblé le/la cible. Si elle survit 5-6s, le joueur est MC."},{c:"dam",t:"Un joueur MC attaque ses alliés pendant 30 secondes. Plusieurs MC simultanés = wipe certain."},{c:"dg",t:"2 DPS backup DÉDIÉS par warlock — ils quittent leur DPS boss dès qu'un Inner Demon apparaît."},{c:"db",t:"Les warlocks les plus en gear peuvent tuer leur propre Inner Demon — libère les DPS backup."},{c:"dp",t:"Inner Demons ont les mêmes stats que le joueur original — un Inner Demon de mage meurt vite."}],danger:"JAMAIS ignorer un Inner Demon en espérant qu'il se tue. Sans backup réactif, le joueur est MC à 100%."},
+    {title:"Phase finale — à 15%",items:[{c:"dr",t:"Fusion : Leotheras redevient tankable par le MT humain. Le Warlock tank peut se retirer."},{c:"dam",t:"Héroïsme/Rapidité MAINTENANT. Tous les cooldowns offensifs. Potions DPS. C'est la fenêtre finale."},{c:"dg",t:"Inner Demons + MC + Chaos Blast continuent. Les DPS backup restent en vigilance maximale."},{c:"db",t:"Les healers gèrent une situation chaotique — plusieurs cibles MC possibles simultanément."},{c:"dp",t:"Si un warlock est MC : les DPS backup tuent d'abord l'Inner Demon du warlock, puis le warlock MC si nécessaire."}],tip:"Certains guilds garde le BL pour P3, d'autres l'utilisent dès 30%. Les deux fonctionnent selon la composition."}
+   ]
+  },
+  {name:"Fathom-Lord Karathress",sub:"Boss 4 · Couloir des Seigneurs",ico:"⚔️",diff:2,dlabel:"Modéré",
+   stats:[{v:"4",l:"Tanks requis"},{v:"3",l:"Pouvoirs hérités"},{v:"①",l:"Kill : Tidalvess"},{v:"Totem",l:"Priorité absolue"}],
+   roles:[{c:"rtank",t:"4 Tanks distincts"},{c:"rheal",t:"6-7 Healers"},{c:"rhunt",t:"Hunter (vol pet)"},{c:"rdps",t:"Interrupteurs dédiés"}],
+   tabs:["Général","Tidalvess ①","Caridbis ②","Sharkkis ③","Karathress final"],
+   tc:[
+    {title:"Structure — 4 boss simultanés",items:[{c:"db",t:"Ordre de kill impératif : Tidalvess → Caridbis → Sharkkis → Karathress. Aucune variation possible."},{c:"dr",t:"Chaque Seigneur mort transfère ses pouvoirs à Karathress. Il sera le plus puissant en dernier."},{c:"dam",t:"4 tanks simultanés dès le pull. Les Seigneurs doivent être séparés dans des directions opposées."},{c:"dg",t:"Les DPS ranged au centre rotent entre les Seigneurs selon les callouts du raid leader."},{c:"dp",t:"Pull : les 4 tanks pullent simultanément dans leurs coins respectifs. Chaos contrôlé."}],tip:"La coordination du pull est critique. Utiliser un countdown /ra pour que les 4 tanks se lancent ensemble."},
+    {title:"Tidalvess — tuer EN PREMIER",items:[{c:"dr",t:"Spitfire Totem : PRIORITÉ ABSOLUE. Dès le spawn, TOUT le raid switch et DPS le totem. Aucune exception."},{c:"dam",t:"Le Spitfire Totem inflige 10,000+ feu/sec sur une zone. Deux secondes non traitées = plusieurs morts."},{c:"dg",t:"Poison Cleansing Totem : deuxième totem à tuer rapidement. Sinon il soigne les debuffs poison."},{c:"db",t:"Interrompre ses heals en dessous de 20% — Tidalvess peut se soigner massivement. Kick en rotation."},{c:"dp",t:"Frost Shock : slow sur le tank. Un Shaman purge ce debuff (Purge) dès que possible."}],danger:"Spitfire Totem non traité = mort en zone de feu. Un Mage seul peut le tuer en 2-3 secondes — assigner un killer dédié."},
+    {title:"Caridbis — tuer en 2e",items:[{c:"dg",t:"Chain Lightning : zigzague sur 5+ joueurs proches. Spread obligatoire — 8 mètres entre chaque joueur."},{c:"dr",t:"Tornado : tornades mobiles qui knockback et incapacitent. Rester en léger mouvement constant."},{c:"dam",t:"Tidal Surge : knockback du tank. Positionner dos au mur pour ne pas se faire projeter loin."},{c:"db",t:"DPS melee difficiles sur Caridbis à cause des tornades — favoriser les ranged pour ce Seigneur."},{c:"dp",t:"Les casters doivent spread aussi — Chain Lightning les affecte même à distance de corps à corps."}],warn:"Spread strict pendant tout le combat contre Caridbis. Un seul groupement = Chain Lightning qui one-shot en cascade."},
+    {title:"Sharkkis — tuer en 3e",items:[{c:"dp",t:"Bestial Wrath : Sharkkis rage, dégâts x3. Tank utilise ses cooldowns défensifs (Shield Wall, Pain Suppression)."},{c:"dr",t:"Son pet attaque des cibles aléatoires et peut one-shot des DPS non tanqués. Off-tank ou Hunter."},{c:"dam",t:"MÉCANIQUE HUNTER : Feign Death + Tame Beast pour voler le pet de Sharkkis pendant le combat."},{c:"dg",t:"Pet volé = arme puissante pour le Hunter. 2000+ DPS bonus selon le pet capturé."},{c:"db",t:"Sans Hunter : un OT kite le pet pendant que les DPS focussent Sharkkis. Sous-optimal mais faisable."}],tip:"Le vol du pet est une des mécaniques les plus satisfaisantes de TBC. Un bon Hunter peut le faire sans interruption de DPS."},
+    {title:"Karathress — boss final",items:[{c:"dr",t:"Karathress possède les 3 pouvoirs des Seigneurs : Spitfire Totem, Tornado, et Bestial Wrath."},{c:"dam",t:"Spitfire Totem continue de spawner — même priorité kill absolue. Ne JAMAIS ignorer sur Karathress."},{c:"dg",t:"Tidal Surge + Chain Lightning persistent — le raid maintient son spread tout au long."},{c:"db",t:"Héroïsme/BL sur Karathress. Fenêtre DPS courte entre les totems — burst maximal."},{c:"dp",t:"Tout cooldown offensif doit être utilisé immédiatement. Aucune réserve pour la prochaine fight."}],danger:"Karathress avec ses 3 pouvoirs combinés est nettement plus dur que les Seigneurs individuels. Ne pas sous-estimer le HPS requis."}
+   ]
+  },
+  {name:"Morogrim Tidewalker",sub:"Boss 5 · Chambre des Marées",ico:"🧊",diff:2,dlabel:"Modéré",
+   stats:[{v:"~30s",l:"Timer EQ"},{v:"4",l:"Watery Grave cibles"},{v:"~60s",l:"Timer Murlocs"},{v:"2",l:"Groupes AoE"}],
+   roles:[{c:"rtank",t:"1-2 Tanks"},{c:"rheal",t:"7+ Healers"},{c:"rdps",t:"2 groupes AoE"}],
+   tabs:["Général","Earthquake","Watery Grave","Vague Murlocs","Tidal Wave"],
+   tc:[
+    {title:"Combat d'endurance",items:[{c:"db",t:"4 mécaniques combinées en boucle. Le mana des healers est le vrai facteur limitant."},{c:"dr",t:"Earthquake ralentit les soins. Watery Grave disperse. Les Murlocs tuent si ignorés. Tidal Wave repositionne."},{c:"dam",t:"2 groupes AoE gauche/droite dédiés exclusivement aux Murlocs. Le reste focus Morogrim."},{c:"dg",t:"Tank positionné contre le mur nord pour minimiser l'impact du knockback Tidal Wave."},{c:"dp",t:"Durée moyenne 7-8 minutes. Les healers doivent gérer leur mana dès le début."}],tip:"Pre-combat : Shadowfiend à 60% de mana max. Innervate sur le healer le plus consommateur."},
+    {title:"Earthquake — gestion healers",items:[{c:"dr",t:"Earthquake : AoE 10 secondes qui réduit la vitesse de cast de 75% sur tout le raid."},{c:"dam",t:"Stratégie : pré-caster les soins 0.5 sec avant l'animation. Le sort part avant le debuff."},{c:"dg",t:"Sorts instantanés pendant EQ : Renew, Riptide, Regrowth, Flash of Light, Holy Shock uniquement."},{c:"db",t:"Shamans avec Earth Shield et Riptide : les plus efficaces pendant Earthquake. Placer en priorité."},{c:"dp",t:"DPS casters aussi affectés. Les melee et hunters physiques continuent normalement."}],warn:"DBM calle EQ avec 2 secondes d'avance. Réagir dès l'alerte, pas dès l'animation — trop tard sinon."},
+    {title:"Watery Grave",items:[{c:"dr",t:"Watery Grave : envoie 4 joueurs aléatoires sous l'eau. Dégâts continus + Murlocs locaux."},{c:"dam",t:"Les joueurs dans les bulles DPS les Murlocs locaux immédiatement. Ils remontent après ~10 sec."},{c:"dg",t:"1-2 healers dédiés surveillent les bulles et soignent en burst dès que les joueurs remontent."},{c:"db",t:"Si le MT est ciblé : un OT prend l'aggro IMMÉDIATEMENT. Ne pas laisser Morogrim sans tank."},{c:"dp",t:"Les joueurs dans les bulles sont hors combat en surface pendant ~10 secondes."}],tip:"Assigner les healers avec la plus grande portée à la surveillance des bulles Watery Grave."},
+    {title:"Vague de Murlocs — priorité maximale",items:[{c:"dr",t:"Spawn toutes les ~60 secondes dans les deux coins de la salle. Se précipitent vers le raid."},{c:"dam",t:"Les Murlocs doivent être tués en moins de 15 secondes. Chaque survivant attaque en aléatoire."},{c:"dg",t:"Groupe AoE Gauche : 1 Mage + 2 AoE DPS. Ils courent vers le coin gauche dès le spawn."},{c:"db",t:"Groupe AoE Droite : même composition. Opèrent de manière totalement autonome."},{c:"dp",t:"Paladin Ret + Consecration : excellent pour les vagues de Murlocs. Damage instantané et zonal."}],danger:"Murlocs atteignant les healers = interruption des soins. 4+ Murlocs libres = out of control immédiat."},
+    {title:"Tidal Wave — repositionnement",items:[{c:"db",t:"Tidal Wave : knockback massif sur tout le raid. Projection en arrière de 10-15 mètres."},{c:"dr",t:"Tank dos au mur nord : le knockback le projette contre le mur et il reste en position de tank."},{c:"dam",t:"Le raid entre Morogrim et le mur : projeté vers l'arrière, on reste dans la zone de combat."},{c:"dg",t:"Repositionnement rapide après Tidal Wave : 5-7 secondes pour revenir avant la prochaine mécanique."},{c:"dp",t:"Healers à grande portée (Shamans, Prêtres) soignent les joueurs déplacés pendant le repositionnement."}],warn:"Après Tidal Wave, certains joueurs sont hors LoS de soin. Les healers bougent rapidement pour rétablir la couverture."}
+   ]
+  },
+  {name:"Lady Vashj",sub:"Boss final · Réservoir de l'Âme",ico:"🐍",diff:3,dlabel:"Difficile",
+   stats:[{v:"70%",l:"Déclencheur P2"},{v:"4",l:"Boucliers P2"},{v:"4",l:"Collecteurs Core"},{v:"~9min",l:"Durée"}],
+   roles:[{c:"rtank",t:"1 MT + OT Nagas"},{c:"rheal",t:"7-8 Healers"},{c:"rhunt",t:"4 Collecteurs"},{c:"rdps",t:"CC + AoE + Burst"}],
+   tabs:["Général","Phase 1","Phase 2 — boucliers","Phase 2 — adds","Phase 3"],
+   tc:[
+    {title:"Le combat le plus organisé de TBC",items:[{c:"db",t:"Phase 1 (100-70%) : mécaniques de base. Phase 2 (70-0 shield) : logistique + adds. Phase 3 : burst final."},{c:"dr",t:"La Phase 2 est la raison pour laquelle ce boss est un mur de progression pour la plupart des guilds."},{c:"dam",t:"4 boucliers à désactiver en apportant des Tainted Cores aux 4 pylônes via un circuit de porteurs."},{c:"dg",t:"Pendant ce temps : 4 types d'adds doivent être gérés sans interruption du circuit des Cores."},{c:"dp",t:"Chaque joueur doit connaître son rôle précisément. L'improvisation en Phase 2 = wipe instantané."}],tip:"Réunion pre-pull de 5 minutes : assigner chaque rôle (collecteur, CC, AoE, MT/OT). Dessiner le circuit Core au tableau si possible."},
+    {title:"Phase 1 — 100% à 70%",items:[{c:"db",t:"Tank classique. MT positionne Vashj face au mur nord, dos au raid en permanence."},{c:"dr",t:"Forked Lightning : cone de foudre sur la cible principale. Vashj ne doit JAMAIS faire face au raid."},{c:"dam",t:"Static Charge : debuff électrique sur un joueur. Il s'isole à 5+ mètres de tous ses alliés immédiatement."},{c:"dg",t:"Entangle : immobilise des joueurs. Les voisins les libèrent en cliquant dessus. Libération prioritaire."},{c:"dp",t:"Conjure Sporebats : Sporebats volants attaquant en aléatoire. Hunters les kite, Warlocks les DOTent."}],warn:"Ne pas forcer le DPS en Phase 1. Conserver le mana des healers pour la Phase 2 qui est bien plus intensive."},
+    {title:"Phase 2 — Désactiver les boucliers",items:[{c:"dr",t:"À 70% : Vashj immune. 4 boucliers actifs ancrés aux pylônes Nord, Sud, Est, Ouest."},{c:"dam",t:"Tainted Core : drop des Enchanted Serpents. Doit être porté jusqu'au pylône correspondant."},{c:"dg",t:"Le Core brûle le porteur progressivement. Passage de main en main : chaque porteur court ~1/4 du trajet."},{c:"db",t:"4 collecteurs dédiés (hunters recommandés) font le relay. Chacun a une zone de circuit assignée."},{c:"dp",t:"Ordre des boucliers : libre. Commencer par le pylône le plus accessible selon la salle."}],danger:"Core perdu au sol = 30s d'attente pour un nouveau spawn. Les adds s'accumulent. Ne JAMAIS lâcher un Core."},
+    {title:"Phase 2 — Gestion des adds",items:[{c:"dr",t:"Nagas Warriors : tankés par les OTs en bord de salle. Priorité DPS basse — ne pas en tuer trop (respawn rapide)."},{c:"dam",t:"Coilfang Striders : ralentissent les collecteurs de Core. Hunters et ranged les tuent en priorité."},{c:"dg",t:"Enchanted Serpents : droppent les Tainted Cores. Tuer seulement quand un collecteur est prêt à ramasser."},{c:"db",t:"Tainted Elementals : MC un joueur aléatoire. SHEEP/BANNIS en priorité absolue. Aucune exception."},{c:"dp",t:"Sporebats continuent de spawner. Hunters en kite permanent pendant toute la Phase 2."}],tip:"Assignation type : 2 CC (Mage Sheep + Warlock Banish) sur Elementals. 2 hunters sur Striders. OTs sur Nagas."},
+    {title:"Phase 3 — Kill final",items:[{c:"dr",t:"4 boucliers détruits : Vashj redevient tankable. MT taunt immédiatement. DPS burst IMMÉDIAT."},{c:"dam",t:"Héroïsme/Rapidité au début de la Phase 3. Potions DPS. Tous les cooldowns offensifs."},{c:"dg",t:"Toutes les mécaniques de P1 + continues de P2. Entangle, Static Charge, Sporebats, adds."},{c:"db",t:"Mana des healers : critique. Shadowfiend, innervate, potions mana — tout utiliser maintenant."},{c:"dp",t:"Si le raid survit les premières 30 secondes de P3, le kill est généralement assuré."}],danger:"P3 est le test de mana final. Un healer OOM sans cooldown de récupération = joueurs non soignés = wipe en chaîne."}
+   ]
+  }
+];
+
+let cur=0, curTab=0;
+
+function show(i){cur=i;curTab=0;document.querySelectorAll('.nb').forEach((b,j)=>b.classList.toggle('on',j===i));render();}
+function showTab(i){curTab=i;document.querySelectorAll('.stab').forEach((b,j)=>b.classList.toggle('on',j===i));renderTab();}
+
+function renderTab(){
+  const tc=DATA[cur].tc[curTab];
+  const el=document.getElementById('tc');
+  if(!el)return;
+  el.innerHTML=`<div class="slabel">${tc.title}</div>
+  <div class="mlist">${tc.items.map(m=>`<div class="mitem"><div class="mdot ${m.c}"></div><span>${m.t}</span></div>`).join('')}</div>
+  ${tc.warn?`<div class="warn">⚠ ${tc.warn}</div>`:''}
+  ${tc.danger?`<div class="danger">⛔ ${tc.danger}</div>`:''}
+  ${tc.tip?`<div class="tip">💡 ${tc.tip}</div>`:''}`;
+}
+
+function render(){
+  const b=DATA[cur];
+  const leg=LEGENDS[cur];
+  const dc=['d1','d2','d3'][b.diff-1];
+  document.getElementById('content').innerHTML=`
+  <div class="card">
+    <div class="hdr">
+      <div class="hico">${b.ico}</div>
+      <div class="htxt"><div class="hname">${b.name}</div><div class="hsub">${b.sub}</div></div>
+      <div class="dbadge ${dc}">${b.dlabel}</div>
+    </div>
+    <div class="body">
+      <div class="statrow">${b.stats.map(s=>`<div class="stat"><div class="sval">${s.v}</div><div class="slbl2">${s.l}</div></div>`).join('')}</div>
+      <div class="rolebadges">${b.roles.map(r=>`<span class="rbadge ${r.c}">${r.t}</span>`).join('')}</div>
+      <div>
+        <div class="slabel">Carte de positionnement</div>
+        <div class="mapbox">
+          ${MAPS[cur]}
+          <div class="legend">${leg.map(l=>`<div class="li"><div class="lc" style="background:${l.c}"></div><span style="font-size:10px;color:var(--color-text-secondary)">${l.l}</span></div>`).join('')}</div>
+        </div>
+      </div>
+      <div>
+        <div class="slabel" style="margin-bottom:5px">Stratégie détaillée</div>
+        <div class="stabs">${b.tabs.map((t,i)=>`<button class="stab ${i===0?'on':''}" onclick="showTab(${i})">${t}</button>`).join('')}</div>
+      </div>
+      <div id="tc"></div>
+    </div>
+  </div>`;
+  renderTab();
+}
+show(0);
+</script>
